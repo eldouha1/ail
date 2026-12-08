@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ail — tools for the agent era</title>
+<meta name="description" content="ail is a small studio building sharp open-source tools for the AI agent era. First project: blackbox-ai, a flight recorder for AI agents.">
+<style>
+  :root {
+    --bg: #0a0a0b;
+    --panel: #121214;
+    --line: #232327;
+    --text: #f2f2f0;
+    --dim: #9a9aa2;
+    --accent: #ff6b1a;
+    --accent-soft: rgba(255, 107, 26, 0.12);
+    --mono: "SFMono-Regular", ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--accent); color: #000; }
+  a { color: inherit; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- nav ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(12px);
+    background: rgba(10,10,11,0.75);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .brand {
+    font-family: var(--mono);
+    font-weight: 700; font-size: 20px; letter-spacing: -0.5px;
+    text-decoration: none;
+  }
+  .brand span { color: var(--accent); }
+  .navlinks { display: flex; gap: 28px; }
+  .navlinks a {
+    color: var(--dim); text-decoration: none; font-size: 14px;
+    font-family: var(--mono); transition: color .15s;
+  }
+  .navlinks a:hover { color: var(--text); }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 110px 0 90px; position: relative; overflow: hidden; }
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(600px 300px at 75% 0%, rgba(255,107,26,0.09), transparent 70%);
+    pointer-events: none;
+  }
+  .kicker {
+    font-family: var(--mono); font-size: 13px; color: var(--accent);
+    letter-spacing: 2px; text-transform: uppercase; margin-bottom: 22px;
+  }
+  .hero h1 {
+    font-size: clamp(44px, 7.5vw, 84px);
+    line-height: 1.02; letter-spacing: -3px; font-weight: 800;
+    margin-bottom: 26px;
+  }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p.lede {
+    font-size: clamp(17px, 2.2vw, 21px); color: var(--dim);
+    max-width: 640px; margin-bottom: 38px;
+  }
+  .btnrow { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-family: var(--mono); font-size: 14px; text-decoration: none;
+    padding: 13px 22px; border-radius: 8px; transition: all .15s;
+  }
+  .btn.primary { background: var(--accent); color: #000; font-weight: 600; }
+  .btn.primary:hover { background: #ff8138; transform: translateY(-1px); }
+  .btn.ghost { border: 1px solid var(--line); color: var(--text); }
+  .btn.ghost:hover { border-color: var(--dim); }
+
+  /* ---------- section chrome ---------- */
+  section { padding: 84px 0; border-top: 1px solid var(--line); }
+  .sect-label {
+    font-family: var(--mono); font-size: 13px; color: var(--dim);
+    letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px;
+  }
+  .sect-label b { color: var(--accent); font-weight: 600; }
+  h2 { font-size: clamp(30px, 4.5vw, 46px); letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 18px; }
+
+  /* ---------- featured project ---------- */
+  .project-head { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    font-family: var(--mono); font-size: 12px; padding: 4px 10px;
+    border-radius: 999px; border: 1px solid var(--line); color: var(--dim);
+  }
+  .badge.hot { color: var(--accent); border-color: rgba(255,107,26,0.4); background: var(--accent-soft); }
+  .pitch { font-size: 18px; color: var(--dim); max-width: 720px; margin: 18px 0 40px; }
+  .pitch strong { color: var(--text); font-weight: 600; }
+
+  .terminal {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 12px; overflow: hidden; margin-bottom: 48px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+  }
+  .termbar {
+    display: flex; align-items: center; gap: 8px;
+    padding: 12px 16px; border-bottom: 1px solid var(--line);
+  }
+  .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .dot.r { background: #ff5f57; } .dot.y { background: #febc2e; } .dot.g { background: #28c840; }
+  .termtitle { margin-left: 10px; font-family: var(--mono); font-size: 12px; color: var(--dim); }
+  .termbody { padding: 22px 24px; font-family: var(--mono); font-size: 13.5px; line-height: 1.75; overflow-x: auto; }
+  .termbody .c { color: #6b6b73; }
+  .termbody .p { color: var(--accent); }
+  .termbody .w { color: var(--text); }
+  .termbody .ok { color: #28c840; }
+  .termbody .err { color: #ff5f57; }
+
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .feat {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 12px; padding: 24px; transition: border-color .15s, transform .15s;
+  }
+  .feat:hover { border-color: rgba(255,107,26,0.5); transform: translateY(-2px); }
+  .feat .n { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-bottom: 12px; }
+  .feat h3 { font-size: 17px; margin-bottom: 8px; letter-spacing: -0.3px; }
+  .feat p { font-size: 14px; color: var(--dim); }
+  .feat code {
+    font-family: var(--mono); font-size: 12.5px; color: var(--accent);
+    background: var(--accent-soft); padding: 1px 6px; border-radius: 4px;
+  }
+
+  /* ---------- coming next ---------- */
+  .next-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 36px; }
+  .slot {
+    border: 1px dashed var(--line); border-radius: 12px; padding: 30px 24px;
+    color: var(--dim);
+  }
+  .slot .n { font-family: var(--mono); font-size: 12px; letter-spacing: 1px; margin-bottom: 10px; }
+  .slot p { font-size: 14px; }
+
+  /* ---------- footer ---------- */
+  footer { border-top: 1px solid var(--line); padding: 44px 0 56px; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  footer .fine { font-family: var(--mono); font-size: 13px; color: var(--dim); }
+  footer a { color: var(--dim); text-decoration: none; font-family: var(--mono); font-size: 13px; }
+  footer a:hover { color: var(--text); }
+
+  @media (max-width: 600px) {
+    .hero { padding: 70px 0 60px; }
+    .navlinks { gap: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#">ail<span>.</span></a>
+    <div class="navlinks">
+      <a href="#project">001 — blackbox-ai</a>
+      <a href="#next">coming next</a>
+      <a href="https://github.com/eldouha1/blackbox-ai" target="_blank" rel="noopener">github ↗</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">an independent build log, in the open</div>
+    <h1>We build the tools<br>the <em>agent era</em> is missing.</h1>
+    <p class="lede">ail is a small studio shipping sharp, open-source software for people who build with AI agents. One project at a time, in public, under the MIT license. This is where they live.</p>
+    <div class="btnrow">
+      <a class="btn primary" href="#project">See project 001</a>
+      <a class="btn ghost" href="https://github.com/eldouha1/blackbox-ai" target="_blank" rel="noopener">Star on GitHub ↗</a>
+    </div>
+  </div>
+</header>
+
+<section id="project">
+  <div class="wrap">
+    <div class="sect-label">project <b>001</b> — now shipping</div>
+    <div class="project-head">
+      <h2>blackbox-ai</h2>
+      <div class="badges">
+        <span class="badge hot">v0.1 · early MVP</span>
+        <span class="badge">MIT license</span>
+        <span class="badge">TypeScript</span>
+        <span class="badge">CLI</span>
+      </div>
+    </div>
+    <p class="pitch">
+      A <strong>flight recorder for AI agents</strong>. When an agent goes wrong, you usually have scattered logs and a guess. blackbox-ai records <strong>every prompt, tool call, cost and error</strong> into one portable <strong>.bbx</strong> file, plain JSONL, and lets you replay the whole session step by step, anywhere. No account, no server. <strong>You own the recording.</strong>
+    </p>
+
+    <div class="terminal">
+      <div class="termbar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="termtitle">~/work — blackbox replay</span>
+      </div>
+      <div class="termbody">
+<pre><span class="c"># record a session from your agent</span>
+<span class="p">$</span> <span class="w">blackbox replay session.bbx</span>
+
+<span class="c">#01  09:41:02</span>  <span class="p">prompt</span>     "Summarize today's emails"
+<span class="c">#02  09:41:03</span>  <span class="w">tool_call</span>  gmail.search {"query":"newer_than:1d"}
+<span class="c">#03  09:41:04</span>  <span class="ok">result</span>     12 threads · 480ms
+<span class="c">#04  09:41:06</span>  <span class="w">response</span>   "You have 12 new emails…"  $0.004 · 812→140 tok
+<span class="c">#05  09:41:06</span>  <span class="err">error</span>      calendar.create: insufficient permissions
+
+<span class="p">$</span> <span class="w">blackbox summary session.bbx</span>
+5 events · 1 error · $0.004 total · 4s
+
+<span class="p">$</span> <span class="w">blackbox redact session.bbx safe.bbx</span>
+<span class="ok">✓</span> 3 secrets replaced with [REDACTED:&lt;type&gt;]</pre>
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="feat">
+        <div class="n">/ 01</div>
+        <h3>Record everything</h3>
+        <p>One <code>.bbx</code> file per session: prompts, tool calls with inputs and results, costs, tokens, errors and timings. Plain JSONL you can read, diff and grep.</p>
+      </div>
+      <div class="feat">
+        <div class="n">/ 02</div>
+        <h3>Replay anywhere</h3>
+        <p>Send the file to anyone and they see what the agent saw, said and did, step by step. Color output, filters by event type, and <code>--follow</code> to watch a live session.</p>
+      </div>
+      <div class="feat">
+        <div class="n">/ 03</div>
+        <h3>Validate the format</h3>
+        <p><code>blackbox validate</code> checks a file against the JSON Schema, so recordings stay trustworthy across tools and versions.</p>
+      </div>
+      <div class="feat">
+        <div class="n">/ 04</div>
+        <h3>Redact before sharing</h3>
+        <p><code>blackbox redact</code> strips API keys, tokens and private keys before a file leaves your machine. Share the story, never the secrets.</p>
+      </div>
+    </div>
+
+    <div class="btnrow" style="margin-top: 40px;">
+      <a class="btn primary" href="https://github.com/eldouha1/blackbox-ai" target="_blank" rel="noopener">github.com/eldouha1/blackbox-ai ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="next">
+  <div class="wrap">
+    <div class="sect-label">the log continues</div>
+    <h2>More projects are on the bench.</h2>
+    <p class="pitch">blackbox-ai is the first entry, not the last. New tools get built in public and land here as they ship. Watch the repo, or check back soon.</p>
+    <div class="next-grid">
+      <div class="slot">
+        <div class="n">PROJECT 002</div>
+        <p>In the workshop. Announced here when it ships.</p>
+      </div>
+      <div class="slot">
+        <div class="n">PROJECT 003</div>
+        <p>On the drawing board.</p>
+      </div>
+      <div class="slot">
+        <div class="n">PROJECT 004</div>
+        <p>A blank page, for now.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fine">ail — built in the open · MIT licensed</div>
+    <a href="https://github.com/eldouha1/blackbox-ai" target="_blank" rel="noopener">github ↗</a>
+  </div>
+</footer>
+
+</body>
+</html>
