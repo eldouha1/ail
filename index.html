@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ail — tools for the agent era</title>
-<meta name="description" content="ail is a small studio building sharp open-source tools for the AI agent era. First project: blackbox-ai, a flight recorder for AI agents.">
+<meta name="description" content="ail is a small studio building sharp open-source tools for the AI agent era. First project: blackreel, a flight recorder for AI agents.">
 <style>
   :root {
     --bg: #0a0a0b;
@@ -170,9 +170,9 @@
   <div class="wrap">
     <a class="brand" href="#">ail<span>.</span></a>
     <div class="navlinks">
-      <a href="#project">001 — blackbox-ai</a>
+      <a href="#project">001 — blackreel</a>
       <a href="#next">coming next</a>
-      <a href="https://github.com/eldouha1/blackbox-ai" target="_blank" rel="noopener">github ↗</a>
+      <a href="https://github.com/eldouha1/blackreel" target="_blank" rel="noopener">github ↗</a>
     </div>
   </div>
 </nav>
@@ -184,7 +184,7 @@
     <p class="lede">ail is a small studio shipping sharp, open-source software for people who build with AI agents. One project at a time, in public, under the MIT license. This is where they live.</p>
     <div class="btnrow">
       <a class="btn primary" href="#project">See project 001</a>
-      <a class="btn ghost" href="https://github.com/eldouha1/blackbox-ai" target="_blank" rel="noopener">Star on GitHub ↗</a>
+      <a class="btn ghost" href="https://github.com/eldouha1/blackreel" target="_blank" rel="noopener">Star on GitHub ↗</a>
     </div>
   </div>
 </header>
@@ -193,7 +193,7 @@
   <div class="wrap">
     <div class="sect-label">project <b>001</b> — now shipping</div>
     <div class="project-head">
-      <h2>blackbox-ai</h2>
+      <h2>blackreel</h2>
       <div class="badges">
         <span class="badge hot">v0.1 · early MVP</span>
         <span class="badge">MIT license</span>
@@ -202,17 +202,20 @@
       </div>
     </div>
     <p class="pitch">
-      A <strong>flight recorder for AI agents</strong>. When an agent goes wrong, you usually have scattered logs and a guess. blackbox-ai records <strong>every prompt, tool call, cost and error</strong> into one portable <strong>.bbx</strong> file, plain JSONL, and lets you replay the whole session step by step, anywhere. No account, no server. <strong>You own the recording.</strong>
+      A <strong>flight recorder for AI agents</strong>. When an agent goes wrong, you usually have scattered logs and a guess. blackreel records <strong>every prompt, tool call, cost and error</strong> into one portable <strong>.bbx</strong> file, plain JSONL, and lets you replay the whole session step by step, anywhere. No account, no server. <strong>You own the recording.</strong>
     </p>
 
     <div class="terminal">
       <div class="termbar">
         <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-        <span class="termtitle">~/work — blackbox replay</span>
+        <span class="termtitle">~/work — blackreel replay</span>
       </div>
       <div class="termbody">
-<pre><span class="c"># record a session from your agent</span>
-<span class="p">$</span> <span class="w">blackbox replay session.bbx</span>
+<pre><span class="c"># install</span>
+<span class="p">$</span> <span class="w">npm install -g blackreel</span>
+
+<span class="c"># replay a recorded session</span>
+<span class="p">$</span> <span class="w">blackreel replay session.bbx</span>
 
 <span class="c">#01  09:41:02</span>  <span class="p">prompt</span>     "Summarize today's emails"
 <span class="c">#02  09:41:03</span>  <span class="w">tool_call</span>  gmail.search {"query":"newer_than:1d"}
@@ -220,10 +223,10 @@
 <span class="c">#04  09:41:06</span>  <span class="w">response</span>   "You have 12 new emails…"  $0.004 · 812→140 tok
 <span class="c">#05  09:41:06</span>  <span class="err">error</span>      calendar.create: insufficient permissions
 
-<span class="p">$</span> <span class="w">blackbox summary session.bbx</span>
+<span class="p">$</span> <span class="w">blackreel summary session.bbx</span>
 5 events · 1 error · $0.004 total · 4s
 
-<span class="p">$</span> <span class="w">blackbox redact session.bbx safe.bbx</span>
+<span class="p">$</span> <span class="w">blackreel redact session.bbx safe.bbx</span>
 <span class="ok">✓</span> 3 secrets replaced with [REDACTED:&lt;type&gt;]</pre>
       </div>
     </div>
@@ -242,17 +245,17 @@
       <div class="feat">
         <div class="n">/ 03</div>
         <h3>Validate the format</h3>
-        <p><code>blackbox validate</code> checks a file against the JSON Schema, so recordings stay trustworthy across tools and versions.</p>
+        <p><code>blackreel validate</code> checks a file against the JSON Schema, so recordings stay trustworthy across tools and versions.</p>
       </div>
       <div class="feat">
         <div class="n">/ 04</div>
         <h3>Redact before sharing</h3>
-        <p><code>blackbox redact</code> strips API keys, tokens and private keys before a file leaves your machine. Share the story, never the secrets.</p>
+        <p><code>blackreel redact</code> strips API keys, tokens and private keys before a file leaves your machine. Share the story, never the secrets.</p>
       </div>
     </div>
 
     <div class="btnrow" style="margin-top: 40px;">
-      <a class="btn primary" href="https://github.com/eldouha1/blackbox-ai" target="_blank" rel="noopener">github.com/eldouha1/blackbox-ai ↗</a>
+      <a class="btn primary" href="https://github.com/eldouha1/blackreel" target="_blank" rel="noopener">github.com/eldouha1/blackreel ↗</a>
     </div>
   </div>
 </section>
@@ -261,7 +264,7 @@
   <div class="wrap">
     <div class="sect-label">the log continues</div>
     <h2>More projects are on the bench.</h2>
-    <p class="pitch">blackbox-ai is the first entry, not the last. New tools get built in public and land here as they ship. Watch the repo, or check back soon.</p>
+    <p class="pitch">blackreel is the first entry, not the last. New tools get built in public and land here as they ship. Watch the repo, or check back soon.</p>
     <div class="next-grid">
       <div class="slot">
         <div class="n">PROJECT 002</div>
@@ -282,7 +285,7 @@
 <footer>
   <div class="wrap">
     <div class="fine">ail — built in the open · MIT licensed</div>
-    <a href="https://github.com/eldouha1/blackbox-ai" target="_blank" rel="noopener">github ↗</a>
+    <a href="https://github.com/eldouha1/blackreel" target="_blank" rel="noopener">github ↗</a>
   </div>
 </footer>
 
